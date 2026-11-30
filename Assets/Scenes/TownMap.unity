@@ -152,7 +152,7 @@ RectTransform:
   m_Father: {fileID: 1955645275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -194,6 +194,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 142447915}
   m_CullTransparentMesh: 1
+--- !u!1001 &195324110
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1664650248926412915, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_Name
+      value: SnowyCottageLavender
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 84.53206
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 180.03236
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040647644064651977, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 914b5f34b4d32a147be013f11b11c0cd, type: 3}
 --- !u!1 &325076630
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,8 +392,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4288732671
-  m_fontColor: {r: 1, g: 0.8663522, b: 0.62578607, a: 1}
+    rgba: 4286568959
+  m_fontColor: {r: 1, g: 0.8509804, b: 0.49803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -481,63 +538,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 348524815}
   m_CullTransparentMesh: 1
---- !u!1001 &433913857
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7438121339792783285, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_Name
-      value: SnowyCottageDome
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
 --- !u!1 &449312381
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,7 +760,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &700885825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1163,14 +1163,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -1202,7 +1202,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -38.269775, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1216,6 +1216,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1450175457}
   m_CullTransparentMesh: 1
+--- !u!1001 &1572633581
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7438121339792783285, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_Name
+      value: SnowyCottageDome
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 81.143
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 196.29588
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814399973145554191, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1c618b92fdbd334caf000ca887a6af1, type: 3}
 --- !u!1 &1652036699
 GameObject:
   m_ObjectHideFlags: 0
@@ -1691,5 +1748,6 @@ SceneRoots:
   - {fileID: 1652036701}
   - {fileID: 700885828}
   - {fileID: 1938326154}
-  - {fileID: 433913857}
   - {fileID: 895114838}
+  - {fileID: 1572633581}
+  - {fileID: 195324110}
