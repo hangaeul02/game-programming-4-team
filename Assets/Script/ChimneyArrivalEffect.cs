@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -9,13 +9,9 @@ public sealed class ChimneyArrivalEffect : MonoBehaviour
     [SerializeField, Min(1)] private int starCount = 5;
     [SerializeField, Min(0.05f)] private float lifetime = 0.45f;
     [SerializeField, Min(0.01f)] private float starSize = 0.28f;
-    [Tooltip("Optional. Enable for physical gifts with a Rigidbody and a Gift tag.")]
-    [SerializeField] private bool playOnGiftTrigger;
 
     private ParticleSystem sparks;
     private Mesh starMesh;
-    private readonly HashSet<int> recentGifts = new HashSet<int>();
-    private int contactFrame = -1;
 
     [ContextMenu("Preview Arrival Effect")]
     public void PlayEffect()
@@ -110,23 +106,11 @@ public sealed class ChimneyArrivalEffect : MonoBehaviour
         return mesh;
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (!playOnGiftTrigger || !isActiveAndEnabled) return;
-        Rigidbody gift = other.attachedRigidbody;
-        if (!gift || gift.gameObject.tag != "Gift") return;
-        // One visual for compound colliders entering during the same frame.
-        if (contactFrame != Time.frameCount)
-        {
-            recentGifts.Clear();
-            contactFrame = Time.frameCount;
-        }
-        if (recentGifts.Add(gift.GetInstanceID())) PlayEffect();
-    }
+   
+    
 
     private void OnDisable()
     {
-        recentGifts.Clear();
         if (sparks) sparks.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
 
