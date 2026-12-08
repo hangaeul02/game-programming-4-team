@@ -1,121 +1,137 @@
-
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
 public sealed class ChimneyArrivalEffect : MonoBehaviour
 {
-    [Tooltip("Optional. If empty, the effect uses the gold material on GuideRing.")]
     [SerializeField] private Material starMaterial;
-    [SerializeField, Min(1)] private int starCount = 5;
-    [SerializeField, Min(0.05f)] private float lifetime = 0.45f;
-    [SerializeField, Min(0.01f)] private float starSize = 0.28f;
+    [SerializeField, Range(1, 24)] private int starCount = 5;
+    [SerializeField, Min(0.05f)] private float lifetime = 0.85f;
+    [SerializeField, Min(0.01f)] private float starSize = 0.36f;
+    [SerializeField, Min(0.1f)] private float spreadRadius = 2.5f;
+    [SerializeField, Min(0f)] private float riseHeight = 1.8f;
+    [SerializeField] private float launchHeight = 0.45f;
 
-    private ParticleSystem sparks;
-    private Mesh starMesh;
+    private Mesh mesh;
+    private GameObject burst;
+    private bool playing;
 
     [ContextMenu("Preview Arrival Effect")]
     public void PlayEffect()
     {
-        if (!Application.isPlaying || !isActiveAndEnabled) return;
-        if (!sparks && !CreateParticles()) return;
+        if (!Application.isPlaying || !isActiveAndEnabled || playing) return;
 
-        int count = Mathf.Clamp(starCount, 1, 24);
-        float phase = Random.Range(0f, 2f * Mathf.PI);
-        sparks.Play(false);
-        for (int i = 0; i < count; i++)
-        {
-            float angle = phase + i * 2f * Mathf.PI / count;
-            Vector3 outward = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
-            var spark = new ParticleSystem.EmitParams
-            {
-                position = Vector3.up * 0.15f + outward * 0.18f,
-                velocity = outward * 0.85f + Vector3.up * Random.Range(1.8f, 2.6f),
-                startSize = starSize * Random.Range(0.85f, 1.15f),
-                startLifetime = lifetime
-            };
-            sparks.Emit(spark, 1);
-        }
-    }
-
-    private bool CreateParticles()
-    {
         Material material = starMaterial;
-        var guide = transform.Find("GuideRing");
-        if (!material && guide && guide.TryGetComponent<LineRenderer>(out var ring))
-            material = ring.sharedMaterial;
+        Transform ring = transform.Find("GuideRing");
+        if (!material && ring && ring.TryGetComponent(out LineRenderer line))
+            material = line.sharedMaterial;
         if (!material)
         {
-            Debug.LogWarning("Place ChimneyArrivalEffect on ChimneyTarget, or assign Star Material.", this);
-            return false;
+            Debug.LogWarning("Assign Star Material on ChimneyArrivalEffect.", this);
+            return;
         }
 
-        var child = new GameObject("Arrival Stars");
-        child.SetActive(false);
-        child.transform.SetParent(transform, false);
-        sparks = child.AddComponent<ParticleSystem>();
-        var main = sparks.main;
-        main.loop = false;
-        main.playOnAwake = false;
-        main.duration = 0.05f;
-        main.maxParticles = 96;
-        main.simulationSpace = ParticleSystemSimulationSpace.Local;
-        var emission = sparks.emission;
-        emission.enabled = false;
-        var shape = sparks.shape;
-        shape.enabled = false;
-        var size = sparks.sizeOverLifetime;
-        size.enabled = true;
-        size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
-            new Keyframe(0f, 0.45f), new Keyframe(0.15f, 1f), new Keyframe(1f, 0f)));
+        if (!mesh) mesh = MakeStar();
+        playing = true;
+        StartCoroutine(Animate(material));
+    }
 
-        var renderer = child.GetComponent<ParticleSystemRenderer>();
-        renderer.renderMode = ParticleSystemRenderMode.Mesh;
-        renderer.alignment = ParticleSystemRenderSpace.View;
-        starMesh = MakeStar();
-        renderer.mesh = starMesh;
-        renderer.sharedMaterial = material;
-        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        renderer.receiveShadows = false;
-        child.SetActive(true);
-        return true;
+    private IEnumerator Animate(Material material)
+    {
+        // A world-space root keeps imported house scales from shrinking the burst.
+        burst = new GameObject("Chimney Arrival Stars");
+        SceneManager.MoveGameObjectToScene(burst, gameObject.scene);
+        burst.transform.position = transform.position + Vector3.up * launchHeight;
+        int count = Mathf.Clamp(starCount, 1, 24);
+        var stars = new Transform[count];
+        var outward = new Vector3[count];
+        float phase = Random.Range(0f, 2f * Mathf.PI);
+        for (int i = 0; i < count; i++)
+        {
+            var star = new GameObject("Arrival Star");
+            star.layer = gameObject.layer;
+            star.transform.SetParent(burst.transform, false);
+            star.AddComponent<MeshFilter>().sharedMesh = mesh;
+            star.AddComponent<MeshRenderer>().sharedMaterial = material;
+            stars[i] = star.transform;
+            float angle = phase + i * 2f * Mathf.PI / count;
+            outward[i] = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+        }
+
+        Camera view = Camera.main;
+        float duration = Mathf.Max(0.05f, lifetime);
+        for (float age = 0f; age < duration; age += Time.unscaledDeltaTime)
+        {
+            float t = age / duration;
+            float spread = 1f - (1f - t) * (1f - t);
+            for (int i = 0; i < count; i++)
+            {
+                stars[i].localPosition = outward[i] * Mathf.Lerp(0.12f, spreadRadius, spread)
+                    + Vector3.up * (riseHeight * spread);
+                stars[i].localScale = Vector3.one * starSize * (1f - t * t);
+                if (view) stars[i].rotation = view.transform.rotation;
+            }
+            yield return null;
+        }
+        ClearBurst();
     }
 
     private static Mesh MakeStar()
     {
         var vertices = new Vector3[10];
         var triangles = new int[48];
-        vertices[8] = Vector3.forward * 0.12f;
-        vertices[9] = Vector3.back * 0.12f;
+        var colors = new Color32[10];
+        var uv = new Vector2[10];
+        vertices[8] = Vector3.forward * 0.09f;
+        vertices[9] = Vector3.back * 0.09f;
         for (int i = 0; i < 8; i++)
         {
             float angle = i * Mathf.PI / 4f;
             float radius = i % 2 == 0 ? 0.5f : 0.14f;
-            vertices[i] = radius * new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
+            vertices[i] = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius;
             int next = (i + 1) % 8;
-            int offset = 6 * i;
-            triangles[offset] = 8;
-            triangles[offset + 1] = i;
-            triangles[offset + 2] = next;
-            triangles[offset + 3] = 9;
-            triangles[offset + 4] = next;
-            triangles[offset + 5] = i;
+            int index = i * 6;
+            triangles[index] = 8;
+            triangles[index + 1] = i;
+            triangles[index + 2] = next;
+            triangles[index + 3] = 9;
+            triangles[index + 4] = next;
+            triangles[index + 5] = i;
         }
-        var mesh = new Mesh { name = "Chimney sparkle", vertices = vertices, triangles = triangles };
-        mesh.RecalculateNormals();
-        mesh.RecalculateBounds();
-        return mesh;
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            colors[i] = new Color32(255, 225, 150, 255);
+            uv[i] = new Vector2(vertices[i].x + 0.5f, vertices[i].y + 0.5f);
+        }
+        var star = new Mesh
+        {
+            name = "Arrival Star",
+            vertices = vertices,
+            triangles = triangles,
+            colors32 = colors,
+            uv = uv
+        };
+        star.RecalculateNormals();
+        star.RecalculateBounds();
+        return star;
     }
 
-   
-    
+    private void ClearBurst()
+    {
+        if (burst) Destroy(burst);
+        burst = null;
+        playing = false;
+    }
 
     private void OnDisable()
     {
-        if (sparks) sparks.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+        StopAllCoroutines();
+        ClearBurst();
     }
 
     private void OnDestroy()
     {
-        if (starMesh) Destroy(starMesh);
+        if (mesh) Destroy(mesh);
     }
 }
