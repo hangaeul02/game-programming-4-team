@@ -1,3 +1,5 @@
+// 에디터 전용 도구라서 빌드에서는 빠지도록 감싼다.
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
 
@@ -40,3 +42,4 @@ public static class SnapHousesToTerrain
         Debug.Log($"터레인에 맞춘 집: {moved}채");
     }
 }
+#endif

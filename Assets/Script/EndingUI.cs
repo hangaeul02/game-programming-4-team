@@ -9,6 +9,14 @@ public class EndingUI : MonoBehaviour
     [SerializeField] private TMP_Text judgementText;
     [SerializeField] private string nextSceneName;
 
+    // 게임 오버면 같은 스테이지 재시작
+    private bool cleared = true;
+
+    public void SetCleared(bool value)
+    {
+        cleared = value;
+    }
+
     public void ShowResult(int perfect, int great, int good, int bad, int miss, int score)
     {
         scoreText.text = score.ToString("N0");
@@ -23,9 +31,16 @@ public class EndingUI : MonoBehaviour
 
     public void GoToNextScene()
     {
+        if (!cleared)
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            return;
+        }
+
         if (string.IsNullOrWhiteSpace(nextSceneName))
         {
-            Debug.LogWarning("EndingUI의 Next Scene Name에 이동할 씬 이름을 입력해 줘.", this);
+            Debug.LogWarning("Next Scene Name이 비어 있습니다.", this);
             return;
         }
 

@@ -3,9 +3,12 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField] private string firstSceneName = "Stage1";
+
     public void StartGame()
     {
-        SceneManager.LoadScene("TownMap");
+        RhythmGame.ResetProgress();
+        SceneManager.LoadScene(firstSceneName);
     }
 
     public void ExitGame()
