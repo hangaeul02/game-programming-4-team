@@ -27374,7 +27374,7 @@ MonoBehaviour:
   resultPanel: {fileID: 1090879981}
   scoreText: {fileID: 1846672562}
   judgementText: {fileID: 1498431474}
-  nextSceneName: Stage2
+  nextSceneName: Start
 --- !u!1001 &701588197
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29063,7 +29063,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 302.76, y: -274}
+  m_AnchoredPosition: {x: 302.76, y: -260}
   m_SizeDelta: {x: 149.494, y: 88.5157}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &774899485
@@ -35144,17 +35144,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RhythmGame
   stageNumber: 1
-  isFinalStage: 0
+  isFinalStage: 1
   music: {fileID: 1595818986}
   leadInTime: 2
   firstNoteTime: 3.3
   judgeOffset: 0
   musicStartTime: 0
   stageLength: 0
-  musicFadeTime: 1.5
-  sleighSpeed: 36
+  musicFadeTime: 1.54
+  sleighSpeed: 25
   houseRoot: {fileID: 640528258}
-  aimTolerance: 5
+  aimTolerance: 7
   endDelay: 2
   perfectWindow: 0.06
   greatWindow: 0.11
@@ -42322,7 +42322,7 @@ MonoBehaviour:
   target: {fileID: 967203532}
   cameraOffset: {x: 0, y: 9, z: -16}
   lookOffset: {x: 0, y: -4, z: 8}
-  followTime: 0.1
+  followTime: 0.05
 --- !u!1001 &1300529725
 PrefabInstance:
   m_ObjectHideFlags: 0
