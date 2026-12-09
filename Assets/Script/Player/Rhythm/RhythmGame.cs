@@ -21,6 +21,12 @@ public class RhythmGame : MonoBehaviour
     [Header("음악")]
     // 클립이 없으면 무음으로 진행
     [SerializeField] private AudioSource music;
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField] private AudioClip wrongSound;
+    [SerializeField] private AudioClip bonusSound;
+    [SerializeField] private AudioSource effectsSource;
+    [SerializeField] private AudioClip santaLaugh;
+    private double nextSantaLaughTime;
     [SerializeField, Min(0f)] private float leadInTime = 2f;
     // 첫 집에 해당하는 곡 시간(초)
     [SerializeField, Min(0f)] private float firstNoteTime = 1f;
@@ -227,6 +233,8 @@ public class RhythmGame : MonoBehaviour
 
         songTime = -leadInTime;
         state = State.Playing;
+        nextSantaLaughTime = Random.Range(10f, 25f);
+        
     }
 
     private void Update()
@@ -236,7 +244,20 @@ public class RhythmGame : MonoBehaviour
         UpdateSongTime();
         CheckMissedNotes();
 
-        if (songTime > EndTime()) Finish(true);
+        if (state != State.Playing) return;
+
+if (songTime > EndTime())
+{
+    Finish(true);
+    return;
+}
+
+if (santaLaugh != null && effectsSource != null &&
+    songTime >= nextSantaLaughTime)
+{
+    effectsSource.PlayOneShot(santaLaugh, 0.7f);
+    nextSantaLaughTime = songTime + santaLaugh.length + Random.Range(20f, 40f);
+}
     }
 
     // 마지막 노트 + endDelay와 곡(또는 stageLength) 끝 중 늦은 쪽
@@ -332,6 +353,7 @@ public class RhythmGame : MonoBehaviour
         if (result != Judgement.Bad && result != Judgement.Miss)
         {
             PlayHitEffect(target);
+            if (music != null && hitSound != null) music.PlayOneShot(hitSound, 0.85f);
             if (arrivalBurstPrefab != null)
                 Destroy(Instantiate(arrivalBurstPrefab, target + Vector3.up * burstHeight, Quaternion.identity), 2f);
         }
@@ -358,6 +380,20 @@ public class RhythmGame : MonoBehaviour
             hp += hitHeal;
         }
         hp = Mathf.Clamp(hp, 0, maxHp);
+        if (music != null)
+{
+    if (result == Judgement.Bad || result == Judgement.Miss)
+    {
+        if (wrongSound != null)
+            music.PlayOneShot(wrongSound, 0.65f);
+    }
+    else if (combo > 0 && combo % 3 == 0 && bonusSound != null)
+    {
+        effectsSource.PlayOneShot(hitSound, 1.5f);
+        effectsSource.PlayOneShot(wrongSound, 1.5f);
+        effectsSource.PlayOneShot(bonusSound, 1.5f);
+    }
+}
 
         ShowJudgement(result);
         UpdateUI();

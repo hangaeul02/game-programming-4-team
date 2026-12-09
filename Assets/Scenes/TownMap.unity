@@ -26782,7 +26782,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &686416652
 RectTransform:
   m_ObjectHideFlags: 0
@@ -35124,6 +35124,7 @@ GameObject:
   - component: {fileID: 1007514318}
   - component: {fileID: 1007514317}
   - component: {fileID: 1007514319}
+  - component: {fileID: 1007514320}
   m_Layer: 0
   m_Name: RhythmGame
   m_TagString: Untagged
@@ -35146,11 +35147,16 @@ MonoBehaviour:
   stageNumber: 1
   isFinalStage: 1
   music: {fileID: 1595818986}
+  hitSound: {fileID: 8300000, guid: 3deedd2c4f2296c4f88567eea78a405e, type: 3}
+  wrongSound: {fileID: 8300000, guid: 4edab887bacf33345a666b63c03f235a, type: 3}
+  bonusSound: {fileID: 8300000, guid: ff5ba425395a35a4cb3961ac731f7b0d, type: 3}
+  effectsSource: {fileID: 1007514320}
+  santaLaugh: {fileID: 8300000, guid: 6773aca3c0f9d6c4cb860789d28fe136, type: 3}
   leadInTime: 2
   firstNoteTime: 3.3
   judgeOffset: 0
   musicStartTime: 0
-  stageLength: 0
+  stageLength: 1
   musicFadeTime: 1.54
   sleighSpeed: 25
   houseRoot: {fileID: 640528258}
@@ -35236,6 +35242,103 @@ MonoBehaviour:
   badColor: {r: 1, g: 0.5, b: 0.15, a: 1}
   missColor: {r: 0.6, g: 0.05, b: 0.08, a: 1}
   burstTime: 0.4
+--- !u!82 &1007514320
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007514316}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &1008038001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -50289,9 +50392,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 37d0a91461088434db277aa7d927ab82, type: 3}
+  m_Resource: {fileID: 8300000, guid: b862e96ff0adad642a52bcca3607e6e8, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 0
   Mute: 0
